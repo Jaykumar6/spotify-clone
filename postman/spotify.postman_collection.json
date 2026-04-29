@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Spotify Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:8000/api/v1" },
+    { "key": "ACCESS_TOKEN", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "url": "{{BASE_URL}}/users/register", "body": { "mode": "formdata", "formdata": [{"key":"fullName","value":"Test User","type":"text"},{"key":"email","value":"test@test.com","type":"text"},{"key":"username","value":"testuser","type":"text"},{"key":"password","value":"password123","type":"text"},{"key":"avatar","type":"file"}] } } },
+        { "name": "Login", "request": { "method": "POST", "url": "{{BASE_URL}}/users/login", "body": { "mode": "raw", "raw": "{\"email\":\"test@test.com\",\"password\":\"password123\"}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{BASE_URL}}/users/logout", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Get Current User", "request": { "method": "GET", "url": "{{BASE_URL}}/users/current-user", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Get Channel Profile", "request": { "method": "GET", "url": "{{BASE_URL}}/users/channel/:username" } }
+      ]
+    },
+    {
+      "name": "Songs",
+      "item": [
+        { "name": "Get All Songs", "request": { "method": "GET", "url": "{{BASE_URL}}/songs?page=1&limit=10" } },
+        { "name": "Get Song By ID", "request": { "method": "GET", "url": "{{BASE_URL}}/songs/:songId" } },
+        { "name": "Publish Song", "request": { "method": "POST", "url": "{{BASE_URL}}/songs", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}], "body": { "mode": "formdata", "formdata": [{"key":"title","value":"My Song","type":"text"},{"key":"genre","value":"Pop","type":"text"},{"key":"audioFile","type":"file"},{"key":"thumbnail","type":"file"}] } } },
+        { "name": "Delete Song", "request": { "method": "DELETE", "url": "{{BASE_URL}}/songs/:songId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        { "name": "Create Playlist", "request": { "method": "POST", "url": "{{BASE_URL}}/playlists", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}], "body": { "mode": "raw", "raw": "{\"name\":\"My Playlist\",\"description\":\"Cool songs\",\"visibility\":\"public\"}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Get Playlist", "request": { "method": "GET", "url": "{{BASE_URL}}/playlists/:playlistId" } },
+        { "name": "Add Song to Playlist", "request": { "method": "PATCH", "url": "{{BASE_URL}}/playlists/add/:songId/:playlistId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Remove Song from Playlist", "request": { "method": "PATCH", "url": "{{BASE_URL}}/playlists/remove/:songId/:playlistId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } }
+      ]
+    },
+    {
+      "name": "Likes",
+      "item": [
+        { "name": "Toggle Song Like", "request": { "method": "POST", "url": "{{BASE_URL}}/likes/toggle/song/:songId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Get Liked Songs", "request": { "method": "GET", "url": "{{BASE_URL}}/likes/songs", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        { "name": "Get Song Comments", "request": { "method": "GET", "url": "{{BASE_URL}}/comments/song/:songId" } },
+        { "name": "Add Comment", "request": { "method": "POST", "url": "{{BASE_URL}}/comments/song/:songId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}], "body": { "mode": "raw", "raw": "{\"content\":\"Great song!\"}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Delete Comment", "request": { "method": "DELETE", "url": "{{BASE_URL}}/comments/c/:commentId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        { "name": "Toggle Follow Artist", "request": { "method": "POST", "url": "{{BASE_URL}}/subscriptions/c/:channelId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Get Subscribers", "request": { "method": "GET", "url": "{{BASE_URL}}/subscriptions/c/:channelId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } },
+        { "name": "Get Subscribed Channels", "request": { "method": "GET", "url": "{{BASE_URL}}/subscriptions/u/:subscriberId", "header": [{"key":"Authorization","value":"Bearer {{ACCESS_TOKEN}}"}] } }
+      ]
+    }
+  ]
+}
